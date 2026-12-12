@@ -1,1 +1,25 @@
-gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+﻿gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Pedestrian,"Person near (19.6,-9.2)",0,17,1
+2,Pedestrian,"Person near (11.4,-8.2)",0,6,1
+3,Pedestrian,"Person near (11.9,-7.5)",0,4,1
+4,Pedestrian,"Person near (11.8,-6.9) → (14.1,-7.0)",0,8,1
+5,Pedestrian,"Person near (11.8,-6.0)",0,10,1
+6,Pedestrian,"Person near (36.0,-5.4)",0,24,1
+7,Pedestrian,"Person near (11.8,-5.0)",0,11,1
+8,Pedestrian,"Person near (36.0,-4.6)",0,24,1
+9,Pedestrian,"Person near (35.8,-3.8)",0,24,1
+10,Van,"Van near (25.8,0.2)",0,24,1
+11,Car,"Car near (41.2,3.2) → (38.3,3.4)",0,8,1
+12,Cyclist,"Cyclist near (29.5,4.2) → (17.3,3.9)",0,14,1
+13,Car,"Car near (15.7,6.1)",0,19,1
+14,Car,"Car near (23.8,6.1)",0,20,1
+15,Pedestrian,"Person near (20.8,8.1)",0,21,1
+16,Pedestrian,"Person near (20.8,8.7)",0,22,1
+17,Pedestrian,"Person near (13.8,-7.5)",6,7,2
+18,Pedestrian,"Person near (12.7,-8.2) → (15.8,-5.0)",3,11,2
+19,Car,"Car near (31.6,6.4)",12,24,4
+20,Pedestrian,"Person near (49.7,-5.7)",16,24,4
+21,Pedestrian,"Person near (49.4,-6.4)",16,24,5
+22,Car,"Car near (38.9,6.5)",19,24,5
+23,Cyclist,"Cyclist near (26.8,4.2)",9,24,2
+27,Car,"Car near (34.7,3.5)",7,23,3
