@@ -28,4 +28,6 @@ Theo dõi và đảm bảo nhóm làm đúng [GUIDELINE.md](../../GUIDELINE.md),
 
 ## 5. Tự đánh giá và bài học rút ra
 
-(Thành viên tự viết.)
+- Khúc 3–7 là khúc đông người nhất (126 khối, trong đó 26 Cyclist) nhưng giữ được Track nối liền mạch qua frame 7 với Huy sau khi thống nhất vật (22.4, 4.1) là Cyclist.
+- Mắc lỗi cấp trùng gid (dùng gid 2 và 17 cho vật của mình khi chưa đối chiếu sổ); đã sửa bằng cách tách gid 17, 18, 23 — bài học: không cấp số mới nếu chưa kiểm `SO_ID.csv`.
+- Phần giữ guideline giúp nhóm có sổ quyết định đầy đủ 7 dòng; rút kinh nghiệm: ghi sổ ngay tại buổi hiệu chỉnh thay vì cuối ngày.

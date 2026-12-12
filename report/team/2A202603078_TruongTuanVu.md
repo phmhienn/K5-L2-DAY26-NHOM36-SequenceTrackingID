@@ -28,4 +28,6 @@
 
 ## 5. Tự đánh giá và bài học rút ra
 
-(Thành viên tự viết.)
+- Khúc 16–24 là khúc dài nhất (69 khối, 9 frame) và là khúc cuối nên chịu nhiều dòng kiểm chéo nhất (15 dòng ở frame 16); giữ được Track vật mới gid 22 vào frame 19 và gid 20, 21 nối tiếp từ người Tùng.
+- Kiểm bản ghép Phase 2 qua 25 frame với Color by → Instance phát hiện chỗ nối bất thường ở frame 7–8, giúp nhóm chốt tách gid 27 — vai trò QC phát huy tác dụng.
+- Sổ `KIEM_CHEO.md` ghi 10 dòng đầy đủ cả hai phase; bài học: nên ghi kèm trạng thái "đã sửa" ngay khi chủ khúc xong để khỏi truy vết lại.

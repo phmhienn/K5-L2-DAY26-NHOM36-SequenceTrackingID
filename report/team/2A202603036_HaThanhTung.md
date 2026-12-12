@@ -28,4 +28,6 @@
 
 ## 5. Tự đánh giá và bài học rút ra
 
-(Thành viên tự viết.)
+- Công việc rà `khac_biet_p*.csv` giúp nhóm đo được tiến độ bất đồng (146 xuống 49 dòng ở Phase 2) và phát hiện sớm các cặp lệch kích thước/hướng ở 4 frame nối.
+- Khúc 11–16 vẽ 102 khối; ở frame 16 còn thiếu đối chiếu với Vũ (10 dòng "chỉ một người gán") — bài học: so từng vật ngay tại frame gối trước khi kết thúc khúc.
+- Chốt quy cách so hướng và kích thước theo `PHOI_HOP.md` giúp các frame 3, 7, 11, 16 nhất quán hơn giữa các thành viên.

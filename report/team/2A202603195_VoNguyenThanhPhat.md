@@ -28,4 +28,6 @@ Quản lý repo fork của nhóm, chạy `tools/ghep.py` và `tools/kiem_tra.py`
 
 ## 5. Tự đánh giá và bài học rút ra
 
-(Thành viên tự viết.)
+- Tự tin với phần vận hành repo và công cụ: chạy đúng lệnh ghép cả hai phase, tự kiểm `kiem_tra.py` đạt 0 lỗi 0 cảnh báo, push đúng mốc.
+- Khúc 0–3 vẽ đủ 72 khối ngay lần đầu nhưng vẫn bị 9 dòng bất đồng ở frame 3 với Hiện — bài học: chỉnh cuboid theo cả ba hình chiếu và đối chiếu ảnh camera kỹ hơn trước khi sang khúc kế.
+- Cấp 16 gid đầu tiên bị lặp số ở frame gối làm nhóm phải tách lại; rút kinh nghiệm: mở `SO_ID.csv` song song khi gán, ghi ngay mỗi số vừa cấp.

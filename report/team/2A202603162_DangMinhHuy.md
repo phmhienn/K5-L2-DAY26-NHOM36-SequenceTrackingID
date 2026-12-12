@@ -28,4 +28,6 @@ Cập nhật sổ `gid` (`SO_ID.csv`) khi nhóm cấp số mới tại các fram
 
 ## 5. Tự đánh giá và bài học rút ra
 
-(Thành viên tự viết.)
+- Quản lý sổ `SO_ID.csv` nhưng ban đầu sổ có 6 dòng gid không khớp tệp nào (gid 23–28); sau khi nhóm sửa gid phải viết lại sổ khớp 100% — bài học: sổ phải cập nhật ngay từng lần cấp, không để dồn.
+- Khúc 7–11 vẽ 102 khối và là khúc có nhiều bất đồng nhất ở frame 11 (11 dòng "chỉ người 3 gán"); chưa bổ sung đủ khối cho frame gối — cần nhớ quy tắc: khúc mình phải gán cả hai đầu kể cả frame người kế bên cũng vẽ.
+- Nhận diện đúng việc tách xe (34.7, 3.5) khỏi chuỗi xe gid 11 nhờ đối chiếu với dữ liệu Phase 1 — kỹ năng đối chiếu liên phase hữu ích cho cả nhóm.
