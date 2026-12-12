@@ -1,1 +1,21 @@
-gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+﻿gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Car,"Xe đỗ sát lề trái, gần camera đầu chuỗi (x=15.70, y=6.14)",0,13,Tự động
+2,Car,"Xe đỗ bên trái phía sau xe gần nhất (x=23.76, y=6.15)",0,19,Tự động
+3,Van,"Xe lớn đi phía trước gần giữa đường (x=25.79, y=0.20)",0,24,Tự động
+4,Car,"Xe xanh đi ngược chiều (x=41.21, y=3.19)",0,22,Tự động
+5,Pedestrian,"Người đi sát phía nhà bên trái (x=20.80, y=8.66)",0,18,Tự động
+6,Pedestrian,"Người đi cùng ID 5, gần đường hơn (x=20.84, y=8.09)",0,18,Tự động
+7,Cyclist,"Người đạp xe đi ngược chiều bên trái (x=29.52, y=4.19)",0,13,Tự động
+8,Pedestrian,"Nhóm ba người, phía sát lòng đường (x=35.83, y=-3.79)",0,24,Tự động
+9,Pedestrian,"Người giữa nhóm ba người (x=36.02, y=-4.58)",0,24,Tự động
+10,Pedestrian,"Người phía ngoài nhóm ba người (x=35.98, y=-5.35)",0,24,Tự động
+11,Pedestrian,"Người đi đầu nhóm bên phải (x=11.83, y=-5.05)",0,12,Tự động
+12,Pedestrian,"Người đi cạnh ID 11 (x=11.78, y=-5.97)",0,9,Tự động
+13,Pedestrian,"Người đi giữa nhóm bên phải (x=11.85, y=-6.87)",0,7,Tự động
+14,Pedestrian,"Người ở hàng kế tiếp ID 13 (x=11.89, y=-7.50)",0,7,Tự động
+15,Pedestrian,"Người cuối nhóm bên phải (x=11.40, y=-8.22)",0,6,Tự động
+16,Pedestrian,"Người phía mép phải (x=19.61, y=-9.18)",0,16,Tự động
+17,Pedestrian,"Người ở xa, phía sát đường hơn ID 20 (x=49.72, y=-5.71)",16,24,Tự động
+18,Car,"Xe đỗ xa bên trái, x gần 39 m (x=38.89, y=6.38)",19,24,Tự động
+19,Car,"Xe đỗ bên trái, x gần 31 m, bị xe xanh che (x=31.61, y=6.38)",12,24,Tự động
+20,Pedestrian,"Người đi xa bên phải, cạnh ID 17 (x=49.81, y=-6.54)",16,24,Tự động
