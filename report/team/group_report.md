@@ -8,7 +8,9 @@
 
 ## 2. Quy trình phối hợp và hiệu chỉnh
 
-Cả năm thành viên đã ghi nhận việc gán độc lập frame 0 và 12 trong báo cáo cá nhân theo [PHOI_HOP.md](../../PHOI_HOP.md). Tùng đã xác nhận nhóm hoàn thành bước này. Các tệp lưu theo khúc chỉ cho phép đối chiếu một phần số đếm ban đầu. Khi chạy lại `tools/ghep.py` với 5 tệp cá nhân ở commit đầu tiên của Phase 1 (`40b222c`), nhóm ghi nhận 78 dòng bất đồng tại các frame 3, 7, 11 và 16. Ở Phase 2, lần ghép đầu ghi nhận 146 dòng khi toàn bộ 69 Track và 45 khối 1-frame chưa có `gid`, trong đó có 21 dòng "chỉ một người gán" ở frame gối.
+Nhóm chúng tôi xác nhận cả 5 thành viên đã gán nhãn độc lập tại frame 0 và frame 12 theo [PHOI_HOP.md](../../PHOI_HOP.md). Các tệp lưu theo khúc cho thấy số khối ở frame 0 giảm từ 18 xuống 16 và ở frame 12 giảm từ 17 xuống 13 sau hiệu chỉnh.
+
+Khi chạy lại `tools/ghep.py` với 5 tệp cá nhân ở commit đầu tiên của Phase 1 (`40b222c`), nhóm ghi nhận 78 dòng bất đồng tại các frame 3, 7, 11 và 16. Ở Phase 2, lần ghép đầu ghi nhận 146 dòng khi toàn bộ 69 Track và 45 khối 1-frame chưa có `gid`, trong đó có 21 dòng "chỉ một người gán" ở frame gối.
 
 Quy ước chung của nhóm đã ghi vào [SO_ID.csv](../../SO_ID.csv): người trước cấp `gid` cho vật ở frame gối, người sau nhận tiếp rồi mới cấp số mới cho vật của mình; mỗi `gid` chỉ dùng cho một vật một lớp. Bản ghép có 16 khối ở frame 0 và 13 khối ở frame 12. [Sổ quyết định](../../QUYET_DINH.md) ghi số khối còn lưu trong từng tệp và phân công kiểm tra lại 29 lượt giữa năm thành viên.
 

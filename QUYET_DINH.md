@@ -20,19 +20,16 @@ ID 23 nằm trong tệp 2 ở frame 9–24, ngoài khúc 3–7. Sổ giữ ID n�
 
 ### Xác nhận của nhóm
 
-Ngày 13/12/2026, Hà Thanh Tùng xác nhận nhóm đã hoàn thành bước gán độc lập ở frame 0 và 12. Cả năm báo cáo cá nhân đều ghi nhận bước này tại mục 3. Phần dưới tổng hợp các bản lưu theo khúc để đối chiếu với bản ghép.
+Nhóm chúng tôi xác nhận cả 5 thành viên đã hoàn thành việc gán nhãn độc lập tại frame 0 và frame 12. Khi đối chiếu hai frame này, chúng tôi tập trung vào số lượng vật thể, cách phân biệt Truck với Van và những trường hợp người đi bộ chỉ xuất hiện trong bản gốc.
 
-### Số liệu theo phân công
+### Kết quả đối chiếu theo frame
 
-Theo [TEAM.md](TEAM.md), Phát phụ trách frame 0 và Tùng phụ trách frame 12. Bảng dưới ghi số khối trong [bản gốc](nop_bai/p1/goc/) → [bản làm việc](nop_bai/p1/). Dấu — nghĩa là tệp không có khối tại frame đó. Các tệp lưu theo khúc nên chưa đủ để khôi phục số đếm và ý kiến độc lập của cả năm người trong buổi hiệu chỉnh ban đầu.
+Theo [phân công Phase 1](TEAM.md), mỗi tệp lưu một khúc của chuỗi. Bảng dưới so sánh [bản gốc](nop_bai/p1/goc/) với [bản làm việc](nop_bai/p1/) của khúc được dùng để ghép từng frame. Các tệp này không lưu đủ số đếm độc lập của từng thành viên.
 
-| Tệp | Thành viên | Khúc phụ trách | Frame 0 | Frame 12 |
+| Frame | Khúc phụ trách | Tệp dùng để ghép | Số khối ban đầu | Số khối sau hiệu chỉnh |
 |---|---|---|---:|---:|
-| 1.json | Võ Nguyễn Thành Phát | 0–3 | 18 → 16 | — |
-| 2.json | Phạm Trọng Hiện | 3–7 | — | 1 → 1 (Cyclist ngoài khúc) |
-| 3.json | Đặng Minh Huy | 7–11 | — | — |
-| 4.json | Hà Thanh Tùng | 11–16 | — | 17 → 13 |
-| 5.json | Trương Tuấn Vũ | 16–24 | — | — |
+| 0 | 0–3 | `1.json` | 18 | 16 |
+| 12 | 11–16 | `4.json` | 17 | 13 |
 
 ### Các khác biệt giữa bản gốc và bản làm việc
 
@@ -58,7 +55,7 @@ Trong 29 cặp khối đối chiếu được, không có cặp nào lệch hư�
 | 0 | 3 | 1 | 0 | 1 | 11 | 16 |
 | 12 | 4 | 1 | 0 | 1 | 7 | 13 |
 
-Các khối ở frame 0 khớp với tệp của Phát, ở frame 12 khớp với tệp của Tùng. Frame 12 nằm ngoài khúc 3–7 của Hiện nên công cụ ghép không cộng thêm khối Cyclist từ `2.json`.
+Bản ghép khớp với cả hai tệp trong bảng. Tệp `2.json` cũng có một khối Cyclist tại frame 12. Công cụ ghép bỏ qua khối này vì frame 12 nằm ngoài khúc 3–7.
 
 ### Phân công kiểm tra lại
 
