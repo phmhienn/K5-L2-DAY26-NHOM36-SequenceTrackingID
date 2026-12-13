@@ -26,3 +26,26 @@
 - Frame 11. Giữ kích thước ID 12 và 16 theo Job 61. Khối Cyclist chứa 334 điểm so với 167 điểm ở bản kia. Hai khối Pedestrian chứa lần lượt 51 và 49 điểm.
 - Frame 16. Bổ sung ID 13 từ tệp 5 sang tệp 4, ID 1, 19, 20 và 21 từ tệp 4 sang tệp 5. Cần kiểm tra lại ID 13 ở mép ảnh vì nhiều điểm LiDAR chưa đủ để xác nhận xe còn trong ảnh.
 - Các bên đã dùng chung khối tại vị trí bất đồng. Kết quả 0 dòng phản ánh sự nhất quán của JSON. Các thay đổi này chưa được nhập vào CVAT.
+
+## Đối chiếu 8 Track gián đoạn ngày 13/12/2026
+
+Bản ghép tại `ae77818` có 17 lượt gián đoạn trên 8 Track. Đã xem ảnh camera ở các frame 5–24 và đối chiếu quỹ đạo với LiDAR. Số điểm dưới đây đếm trong khối nội suy thử giữa hai mốc gần nhất. Điểm có thể thuộc nền hoặc vật khác.
+
+| GID | Frame | Quan sát | Đề xuất |
+|---|---|---|---|
+| 1 | 8–9 | Có 11 rồi 3 điểm. Thân cây che một phần vùng người đi bộ bên phải. | Kiểm tra vị trí ở frame 8 và mức che ở frame 9. |
+| 4 | 6 | Có 213 điểm ngoài các khối khác. Ảnh còn thấy nhóm người ở mép phải. | Khả năng bỏ sót cao. Đối chiếu với hai người đi sát bên trước khi thêm khối. |
+| 13 | 14–15 | Có 1.103 và 1.584 điểm. Xe gần nhất ở lề trái đã khuất khỏi ảnh, vẫn còn xe khác phía trước. | Kiểm tra cả đoạn 16–18 trước khi nối lại ID 13. |
+| 15 | 19 | Có 28 điểm. Người sát mép trái ở frame 18 không còn hiện rõ ở frame 19. | Kiểm tra xem ID 15 ở frame 20 có còn trong vùng camera. |
+| 16 | 19 | Có 50 điểm. Không phân biệt được hai người ở mép trái. | Kiểm tra danh tính ở frame 20–21 trước khi nối. |
+| 18 | 7–10 | Cả 123 điểm ở frame 7 nằm trong các khối khác. Tọa độ ngang đổi từ −8,23 m ở frame 6 sang −5,05 m ở frame 11. | Không nội suy xuyên nhóm người khi chưa xác định được danh tính. |
+| 19 | 17–21 | Xe xanh đi qua hàng xe đỗ. Số điểm lần lượt là 2, 0, 0, 0 và 58. Bản ghép đặt Outside từ frame 17. | Khả năng xe đỗ bị che cao. Xem lại cờ Occluded ở frame 18–20 và thời điểm xe hiện lại ở frame 21. |
+| 21 | 22 | Chỉ có 4 điểm tại vị trí ước tính của người ở xa. | Chưa đủ căn cứ xác định người bị che hay khối lệch tâm. |
+
+### Các cặp nghi đổi ID
+
+- **11 → 27, frame 7–8.** Xe xanh tiến liên tục về phía camera. Tâm xe dịch 0,87 m, phù hợp với chuyển động ở hai frame liền kề. Dấu hiệu này khiến quyết định tách xe ở mục 6 của sổ quyết định cần được xem lại.
+- **7 → 18, frame 10–11.** Hai tâm cách nhau 0,43 m và cùng nằm gần y = −5,1 m. Đoạn cuối của ID 18 có khả năng nối tiếp ID 7.
+- **2, 3, 17 và 18, frame 3–7.** Cần theo dõi riêng hai người gần y = −7,5 m và −8,2 m. Điểm cuối của ID 3 gần điểm tiếp theo của ID 2, sau đó ID 2 gần ID 17. Khoảng cách lần lượt là 0,37 m và 0,17 m.
+
+Kết quả trên ghi nhận việc rà soát. Các đề xuất đổi ID và cờ che khuất chưa được áp dụng vào nhãn.

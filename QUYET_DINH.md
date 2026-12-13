@@ -18,19 +18,47 @@ ID 23 nằm trong tệp 2 ở frame 9–24, ngoài khúc 3–7. Sổ giữ ID n�
 
 ## Hiệu chỉnh frame 0 và 12
 
-### Số khối còn lưu trong từng tệp
+### Xác nhận của nhóm
 
-Mỗi ô ghi số khối trong bản gốc Phase 1 → bản làm việc Phase 1. Dấu — nghĩa là tệp không lưu khối ở frame đó. Không thể suy ra người phụ trách đã đếm được bao nhiêu vật trong buổi hiệu chỉnh từ một ô trống.
+Ngày 13/12/2026, Hà Thanh Tùng xác nhận nhóm đã hoàn thành bước gán độc lập ở frame 0 và 12. Cả năm báo cáo cá nhân đều ghi nhận bước này tại mục 3. Phần dưới tổng hợp các bản lưu theo khúc để đối chiếu với bản ghép.
 
-| Tệp | Thành viên | Frame 0 | Frame 12 |
-|---|---|---:|---:|
-| 1.json | Phát | 18 → 16 | — |
-| 2.json | Hiện | — | 1 → 1 (Cyclist ngoài khúc 3–7) |
-| 3.json | Huy | — | — |
-| 4.json | Tùng | — | 17 → 13 |
-| 5.json | Vũ | — | — |
+### Số liệu theo phân công
 
-Ở frame 0, số Pedestrian giảm từ 13 xuống 11. Ở frame 12, số Pedestrian giảm từ 11 xuống 7. Cả hai frame đều có một Truck trong bản gốc và một Van thay cho Truck trong bản làm việc. Khối ngoài khúc của Hiện không được cộng vào bản ghép.
+Theo [TEAM.md](TEAM.md), Phát phụ trách frame 0 và Tùng phụ trách frame 12. Bảng dưới ghi số khối trong [bản gốc](nop_bai/p1/goc/) → [bản làm việc](nop_bai/p1/). Dấu — nghĩa là tệp không có khối tại frame đó. Các tệp lưu theo khúc nên chưa đủ để khôi phục số đếm và ý kiến độc lập của cả năm người trong buổi hiệu chỉnh ban đầu.
+
+| Tệp | Thành viên | Khúc phụ trách | Frame 0 | Frame 12 |
+|---|---|---|---:|---:|
+| 1.json | Võ Nguyễn Thành Phát | 0–3 | 18 → 16 | — |
+| 2.json | Phạm Trọng Hiện | 3–7 | — | 1 → 1 (Cyclist ngoài khúc) |
+| 3.json | Đặng Minh Huy | 7–11 | — | — |
+| 4.json | Hà Thanh Tùng | 11–16 | — | 17 → 13 |
+| 5.json | Trương Tuấn Vũ | 16–24 | — | — |
+
+### Các khác biệt giữa bản gốc và bản làm việc
+
+Dùng hàm `ghep_cap` trong [tools/ghep.py](tools/ghep.py) để ghép từng cặp khối cùng frame theo tâm gần nhất trên mặt phẳng XY, tối đa 2 m. Tọa độ dưới đây lấy từ bản gốc, làm tròn đến 0,01 m.
+
+| Frame | Tâm (x, y) | Lớp ban đầu | Kết quả trong bản làm việc |
+|---|---|---|---|
+| 0 | (25,79 ; 0,20) | Truck | Đổi thành Van |
+| 0 | (−6,59 ; −5,44) | Pedestrian | Không còn khối tương ứng |
+| 0 | (−6,52 ; −4,68) | Pedestrian | Không còn khối tương ứng |
+| 12 | (35,77 ; 0,29) | Truck | Đổi thành Van |
+| 12 | (15,85 ; −6,71) | Pedestrian | Không còn khối tương ứng |
+| 12 | (15,84 ; −6,02) | Pedestrian | Không còn khối tương ứng |
+| 12 | (15,42 ; −8,27) | Pedestrian | Không còn khối tương ứng |
+| 12 | (15,92 ; −7,46) | Pedestrian | Không còn khối tương ứng |
+
+Trong 29 cặp khối đối chiếu được, không có cặp nào lệch hướng quá 15° hoặc lệch chiều dài, rộng hay cao quá 15% giữa hai phiên bản. Các tệp không ghi lý do loại từng khối Pedestrian.
+
+### Kết quả trong [bản ghép Phase 1](nop_bai/p1/nhom.json)
+
+| Frame | Car | Van | Truck | Cyclist | Pedestrian | Tổng |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 3 | 1 | 0 | 1 | 11 | 16 |
+| 12 | 4 | 1 | 0 | 1 | 7 | 13 |
+
+Các khối ở frame 0 khớp với tệp của Phát, ở frame 12 khớp với tệp của Tùng. Frame 12 nằm ngoài khúc 3–7 của Hiện nên công cụ ghép không cộng thêm khối Cyclist từ `2.json`.
 
 ### Phân công kiểm tra lại
 
