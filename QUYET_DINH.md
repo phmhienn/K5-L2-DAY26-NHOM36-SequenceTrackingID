@@ -1,11 +1,11 @@
-# S? quy?t ??nh
+# Sổ quyết định
 
-| # | Frame, v?t | C?u h?i | ?? ch?t | Ng??i ghi |
-|---|---|---|---|---|
-| 1 | Frame 0?24, quy ??c `gid` chung | M?i v?t m?t `gid` to?n nh?m, c?p theo th? t? frame xu?t hi?n ??u ti?n? | Ng??i tr??c c?p `gid` v?t ? frame g?i, ng??i sau nh?n r?i m?i c?p s? m?i cho v?t c?a m?nh; ghi v?o `SO_ID.csv` ngay sau khi c?p | Huy |
-| 2 | Frame 7, v?t (22.4, 4.1) | Cyclist hay Pedestrian? | Ch?t l? Cyclist: gi? Track Cyclist gid 12, x?a Track Pedestrian tr?ng v? tr? c?a ng??i 3 | Hi?n |
-| 3 | Frame 4?6, pedestrian (12.7?13.5, -8.2) | Hai kh?i c?a ng??i 2 t?ng d?ng chung gid 2 v?i Track (11.4, -8.2) c?a ng??i 1 | T?ch ri?ng: pedestrian ?i d?c t? frame 3 l? gid 18; pedestrian m?i (13.8, -7.5) frame 6?7 l? gid 17; gid 2 ch? d?nh cho Track (11.4, -8.2) c?a ng??i 1 | Hi?n |
-| 4 | Frame 3, hai pedestrian (21.6, 8.1) v? (21.6, 8.7) | K?ch th??c cuboid l?ch nhau qu? 15% gi?a hai l?n ch?nh (gid 15, 16)? | Ch?t c?ng chi?u cao chu?n theo point cloud cho c? hai, gi? nh?t qu?n d?c Track; 23 d?ng l?ch k?ch th??c c?n l?i ch? nh?m ch?nh h?nh h?c tr?n CVAT | Ph?t |
-| 5 | Frame 3, 7, 11, 16 ? c?c frame g?i | V?t xu?t hi?n ? kh?c c?a c? hai ng??i th? ai g?n? | M?i ng??i g?n ?? frame g?i kh?c m?nh; `tools/ghep.py` gh?p theo kho?ng c?ch <= 2 m; 19 d?ng "ch? m?t ng??i g?n" c?n ng??i kia b? sung tr?n CVAT | T?ng |
-| 6 | Frame 7?23, Car (34.7, 3.5) ? (26.2, 3.9) | ??y c? ph?i ti?p n?i xe gid 11 (41.2, 3.2) kh?ng? | Kh?ng ? ??i chi?u `nop_bai/p1/nhom.json`, xe gid 11 ch? hi?n frame 0?8 r?i ra kh?i v?ng; xe c?a ng??i 3/5 l? v?t kh?c, c?p `gid` m?i 27 | Ph?t |
-| 7 | Frame 9?24, Cyclist ??ng y?n (26.8, 4.2) | gid n?o cho cyclist frame 9?24 do ng??i 2 v?? | Kh?ng d?ng gid 17 (?? d?nh cho pedestrian), c?p gid m?i 23 theo `SO_ID.csv` | Hi?n |
+| # | Frame, vật | Câu hỏi | Đã chốt | Người ghi |
+|---:|---|---|---|---|
+| 1 | Frame 0–24, quy ước `gid` chung | Mỗi vật một `gid` toàn nhóm, cấp theo thứ tự frame xuất hiện đầu tiên? | Người trước cấp `gid` cho vật ở frame gối, người sau nhận rồi mới cấp số mới cho vật của mình; ghi vào `SO_ID.csv` ngay sau khi cấp | Huy |
+| 2 | Frame 7, vật (22.4, 4.1) | Cyclist hay Pedestrian? | Chốt là Cyclist: giữ Track Cyclist gid 12, xóa Track Pedestrian trùng vị trí của người 3 | Hiện |
+| 3 | Frame 4–6, pedestrian (12.7–13.5, -8.2) | Hai khối của người 2 từng dùng chung gid 2 với Track (11.4, -8.2) của người 1 | Tách riêng: pedestrian đi dọc từ frame 3 là gid 18; pedestrian mới (13.8, -7.5) frame 6–7 là gid 17; gid 2 chỉ dành cho Track (11.4, -8.2) của người 1 | Hiện |
+| 4 | Frame 3, hai pedestrian (21.6, 8.1) và (21.6, 8.7) | Kích thước cuboid lệch nhau quá 15% giữa hai lần chỉnh (gid 15, 16)? | Chốt cùng chiều cao chuẩn theo point cloud cho cả hai, giữ nhất quán dọc Track; 23 dòng lệch kích thước còn lại chờ nhóm chỉnh hình học trên CVAT | Phát |
+| 5 | Frame 3, 7, 11, 16 — các frame gối | Vật xuất hiện ở khúc của cả hai người thì ai gán? | Mỗi người gán đủ frame gối thuộc khúc mình; `tools/ghep.py` ghép theo khoảng cách ≤ 2 m; 19 dòng “chỉ một người gán” cần người kia bổ sung trên CVAT | Tùng |
+| 6 | Frame 7–23, Car (34.7, 3.5) → (26.2, 3.9) | Đây có phải tiếp nối xe gid 11 (41.2, 3.2) không? | Không: đối chiếu `nop_bai/p1/nhom.json`, xe gid 11 chỉ hiện frame 0–8 rồi rời khỏi vùng; xe của người 3/5 là vật khác, cấp `gid` mới 27 | Phát |
+| 7 | Frame 9–24, Cyclist đứng yên (26.8, 4.2) | Dùng gid nào cho cyclist frame 9–24 do người 2 vẽ? | Không dùng gid 17 (đã dành cho pedestrian), cấp gid mới 23 theo `SO_ID.csv` | Hiện |
