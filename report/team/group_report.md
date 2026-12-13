@@ -8,9 +8,9 @@
 
 ## 2. Quy trình phối hợp và hiệu chỉnh
 
-Cả nhóm gán độc lập frame 0 và frame 12 trong task `P1` rồi đối chiếu theo [PHOI_HOP.md](../../PHOI_HOP.md). Số dòng bất đồng đo được bằng `tools/ghep.py` ở lần ghép đầu tiên: Phase 1 là 48 dòng (khác biệt tập trung ở frame gối 3, 7, 11, 16 — nhiều nhất là kích thước/hướng pedestrian lệch >15%), Phase 2 là 146 dòng do toàn bộ 69 Track và 45 khối 1-frame chưa có `gid`, kèm 21 dòng "chỉ một người gán" ở frame gối.
+Theo [PHOI_HOP.md](../../PHOI_HOP.md), mỗi thành viên cần gán độc lập frame 0 và 12. Các tệp còn lưu chưa đủ để đối chiếu kết quả riêng của cả năm người. Khi chạy lại `tools/ghep.py` với 5 tệp cá nhân ở commit đầu tiên của Phase 1 (`40b222c`), nhóm ghi nhận 78 dòng bất đồng tại các frame 3, 7, 11 và 16. Ở Phase 2, lần ghép đầu ghi nhận 146 dòng khi toàn bộ 69 Track và 45 khối 1-frame chưa có `gid`, trong đó có 21 dòng "chỉ một người gán" ở frame gối.
 
-Quy ước chung của nhóm đã ghi vào [SO_ID.csv](../../SO_ID.csv): người trước cấp `gid` cho vật ở frame gối, người sau nhận tiếp rồi mới cấp số mới cho vật của mình; mỗi `gid` chỉ dùng cho một vật một lớp. Kết quả đối chiếu cụ thể frame 0/12 (ý kiến từng người) ghi trong sổ quyết định [QUYET_DINH.md](../../QUYET_DINH.md).
+Quy ước chung của nhóm đã ghi vào [SO_ID.csv](../../SO_ID.csv): người trước cấp `gid` cho vật ở frame gối, người sau nhận tiếp rồi mới cấp số mới cho vật của mình; mỗi `gid` chỉ dùng cho một vật một lớp. Bản ghép có 16 khối ở frame 0 và 13 khối ở frame 12. [Sổ quyết định](../../QUYET_DINH.md) ghi số khối còn lưu trong từng tệp và phân công kiểm tra lại 29 lượt giữa năm thành viên.
 
 ## 3. Số liệu bất đồng trước và sau xử lý
 
@@ -18,10 +18,10 @@ Ghi số dòng trong `khac_biet_p1.csv` và `khac_biet_p2.csv` ở lần ghép �
 
 | Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
 |---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | không còn bản ghi lần ghép đầu | 48 | Kích thước lệch quá 15% (Pedestrian ở frame gối) |
-| Phase 2 (`khac_biet_p2.csv`) | 146 | 49 | Thiếu `gid` (95 dòng) trước khi nhóm điền đủ `gid` cho 69 Track + 45 khối 1-frame |
+| Phase 1 (`khac_biet_p1.csv`) | 78 | 48 | Kích thước lệch quá 15% (giảm từ 41 xuống 24 dòng) |
+| Phase 2 (`khac_biet_p2.csv`) | 146 | 0 | Thiếu GID ở lần đầu (95 dòng) |
 
-Ghi chú Phase 2: sau khi nhóm điền `gid` theo `SO_ID.csv` và sửa các trùng lặp (gid 2, gid 17/12, tách xe gid 27), `khac_biet_p2.csv` còn 49 dòng: 23 dòng kích thước lệch >15%, 6 dòng hướng lệch >15° (chờ chỉnh hình học trên CVAT) và 20 dòng "chỉ một người gán" / "khác gid: 11/27" ở frame gối (chờ người kế bên bổ sung khối). Bản ghép cuối `nop_bai/p2/nhom.json` có 24 Track, không còn gid trùng hay một-gid-nhiều-lớp.
+Phase 2 còn 49 dòng sau khi điền GID và xử lý trùng lặp. Khi bổ sung 12 khối ở frame 11, 12 dòng thiếu khối được thay bằng 2 dòng lệch kích thước. Trong 39 dòng còn lại có 25 dòng lệch kích thước, 6 dòng lệch hướng, 7 dòng chỉ một bên gán và 1 dòng khác GID. Sau khi đồng bộ các bản JSON, công cụ ghép trả về 23 Track và 0 dòng bất đồng. GID 23 nằm ngoài khúc của người 2. Các điểm cần kiểm tra trực quan được ghi trong [biên bản](../../KIEM_CHEO.md).
 
 ## 4. Ba ca khó nhất
 
@@ -31,7 +31,7 @@ Nêu 3 trường hợp khó nhất nhóm gặp phải (ghi rõ frame, vật / `g
 
 2. Cấp trùng `gid` tại frame gối 4–6: pedestrian của người 2 dùng gid 2 trùng với Track (11.4, -8.2) của người 1, đồng thời cyclist đứng yên frame 9–24 của người 2 dùng gid 17 trùng pedestrian mới — sinh nhiều dòng "một gid cho hai khối" và "một gid có nhiều lớp". Cách xử lý: pedestrian đi dọc nhận gid 18, pedestrian mới (13.8, -7.5) nhận gid 17, cyclist nhận gid 23, ghi lại toàn bộ trong `SO_ID.csv`.
 
-3. Hai xe trên đường (x) ở frame 7–23: xe người 1 (41.2, 3.2) và xe người 3/5 (34.7 → 26.2, 3.5 → 3.9) bị nhầm là một chuỗi. Nhóm đối chiếu `nop_bai/p1/nhom.json`: xe gid 11 chỉ xuất hiện frame 0–8 rồi ra khỏi vùng, xe của người 3/5 là vật khác — cấp `gid` mới 27 cho xe này; bản ghép cuối có Track riêng cho cả hai xe (gid 11: frame 0–8, gid 27: frame 7–23).
+3. Hai khối Car tại frame 7 mang GID 11 và 27. Bản ghép dùng GID 11 đến hết frame 7 và GID 27 từ frame 8 đến 22. Hai tâm gần nhau nên cần kiểm tra lại trên camera trước khi kết luận đây là hai xe khác nhau.
 
 ## 5. Tổng hợp đóng góp
 

@@ -4,7 +4,7 @@
 
 - Họ tên: Phạm Trọng Hiện
 - MSSV: 2A202603218
-- Email: (điền email noreply của GitHub)
+- Email: hienpt.uia@gmail.com
 - STT trong nhóm (khớp `<số>.json`): 2
 - Khúc phụ trách (frame): 3–7 (kể cả frame gối 3 và 7)
 - Vai trò trong nhóm: Giữ guideline, ghi quyết định vào `QUYET_DINH.md`
