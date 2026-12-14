@@ -4,7 +4,7 @@
 
 - Họ tên: Trương Tuấn Vũ
 - MSSV: 2A202603078
-- Email: ttvu562005@gmail.com
+- Email: tvu562005@gmail.com
 - STT trong nhóm (khớp `<số>.json`): 5
 - Khúc phụ trách (frame): 16–24 (kể cả frame gối 16)
 - Vai trò trong nhóm: Điều phối QC, ghi lỗi và theo dõi sửa trong `KIEM_CHEO.md`
